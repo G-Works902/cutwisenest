@@ -44,7 +44,7 @@
 <header>
   <div class="inner">
     <h1>Cutwise Nest &mdash; プライバシーポリシー / Privacy Policy</h1>
-    <div class="sub">最終更新 / Last updated: 2026-11-14</div>
+    <div class="sub">最終更新 / Last updated: 2026-12-04</div>
   </div>
 </header>
 
@@ -63,6 +63,7 @@ Cutwise Nest（以下「本アプリ」）は、G-Works が提供する Windows 
 <strong>本アプリ自身はインターネット通信を一切行いません。</strong>
 利用者の情報を収集・送信することはなく、外部のサーバーへ接続することもありません。
 ［ヘルプ］から利用者が選んだときだけ、Microsoft Store やブラウザーでページを開きます（4 を参照）。
+AI 連携（3b を参照）を使うときは、利用者が AI アシスタントに渡した内容が、その AI アシスタントの提供元へ送られることがあります。
 </div>
 
 <h3>1. 収集する情報</h3>
@@ -78,18 +79,40 @@ Cutwise Nest（以下「本アプリ」）は、G-Works が提供する Windows 
 <p>本アプリが端末内に書き込むのは、次のものだけです。いずれも利用者の端末から外へ出ません。</p>
 <ul>
   <li><strong>利用者が保存を指示したファイル</strong>
-      （配置図の DXF、部品配置表の CSV、歩留まりレポート）。保存先は利用者が選びます。</li>
+      （配置図の DXF、部品配置表の CSV、歩留まりレポート、プロジェクトファイル .cwn）。保存先は利用者が選びます。
+      AI 連携（3b）から頼んだときは <code>ドキュメント\Cutwise Nest</code> に書き出します。</li>
   <li><strong>アプリの設定</strong>（表示言語、画面の状態、板と条件の入力値、
       読み込んだ DXF ファイルのパスと個数）。実行ファイルの横、または書き込めない場合は
       <code>%LOCALAPPDATA%\CutwiseNest\CutwiseNest.ini</code> に保存します。
-      Microsoft Store 版は常に後者です。</li>
+      Microsoft Store 版は常に後者です。材料の単価も、材料費の見積もりのためにここへ保存します。</li>
 </ul>
 
 <h3>3. 利用者が開くファイル</h3>
 <p>
-利用者が読み込む DXF ファイル（部品の図面）は、配置計算のためにメモリ上で処理される
+利用者が読み込む DXF / SVG ファイル（部品の図面）は、配置計算のためにメモリ上で処理される
 だけです。本アプリがそれらを送信・複製・保管することはありません。設定に残るのは
-次回の起動で同じファイルを読み直すためのパスだけで、図面の中身は保存しません。
+次回の起動で同じファイルを読み直すためのパスだけで、図面の中身は保存しません
+（利用者がプロジェクトファイル .cwn に保存したときは、部品の形をそのファイルに書きます）。
+</p>
+
+<h3>3b. AI 連携（MCP）</h3>
+<p>
+本アプリには、AI アシスタント（Claude Desktop など）から配置の計算などを使うための補助プログラム
+（<code>cutwise-nest-mcp.exe</code>）が含まれます。このプログラムは、利用者が自分で AI アシスタントに
+登録したときだけ、その AI アシスタントによって同じパソコンの中で起動されます。このプログラム自身は
+インターネットに接続せず、G-Works を含む外部に何も送信しません。
+</p>
+<p>
+このプログラムは、AI アシスタントが渡した入力（部品の形と寸法・個数・板の寸法・条件・材料の単価・部品名など）で
+計算し、その結果を同じパソコンの中でその AI アシスタントに返します。AI アシスタントが図面のパスを渡したときは、
+その <strong>DXF / SVG の図面とプロジェクトファイル（.cwn）を読み取ります</strong>（読むのはパソコンの中の
+完全なパスで指定されたこれらのファイルだけで、書き換えません）。表示言語を合わせるために本アプリの設定を読みますが、
+設定を書き換えることはありません。利用者が AI アシスタントを通じて頼んだときだけ、プロジェクトファイル（.cwn）と
+配置図（DXF）・部品配置表（CSV）・歩留まりレポートを <code>ドキュメント\Cutwise Nest</code> に新しく書き出します（既にあるファイルは上書きしません）。
+そのため、AI アシスタントへ返す結果には、図面から読んだ部品の形・名前や配置が含まれます。
+<strong>AI アシスタントは、利用者とのやり取りや受け取った結果をその提供元（Claude の場合は Anthropic）のサーバーへ
+送ることがあり、その情報はその提供元の定めに従って扱われます。</strong>G-Works はその情報を受け取りません。
+AI アシスタントに何を渡すかは、利用者（会社）の判断によります。
 </p>
 
 <h3>4. ネットワーク・オンラインサービス</h3>
@@ -180,20 +203,49 @@ page in the Microsoft Store or your browser (see section 4).
 <p>The App writes only the following, and none of it leaves your device.</p>
 <ul>
   <li><strong>Files you ask it to save</strong> (nesting DXF files, placement
-      tables as CSV, yield reports). You choose where they go.</li>
+      tables as CSV, yield reports, project files .cwn). You choose where they go.
+      When you ask through the AI connection (3b), they are written to
+      <code>Documents\Cutwise Nest</code>.</li>
   <li><strong>Application settings</strong> (interface language, window state,
       sheet and option values, and the paths and quantities of the DXF files you
       loaded), stored next to the executable or, where that is not writable, at
       <code>%LOCALAPPDATA%\CutwiseNest\CutwiseNest.ini</code>.
-      The Microsoft Store build always uses the latter.</li>
+      The Microsoft Store build always uses the latter. The material price for the
+      cost estimate is stored there too.</li>
 </ul>
 
 <h3>3. Files you open</h3>
 <p>
-DXF drawings you load are processed in memory to compute the nesting layout.
+DXF / SVG drawings you load are processed in memory to compute the nesting layout.
 The App does not transmit, copy or retain them. Only the file paths are kept in
 the settings, so the same files can be reloaded on the next start; the drawing
-contents are never stored.
+contents are never stored (when you save a project file .cwn, the part shapes are
+written into that file).
+</p>
+
+<h3>3b. AI connection (MCP)</h3>
+<p>
+The App includes a helper program (<code>cutwise-nest-mcp.exe</code>) that lets AI
+assistants such as Claude Desktop run the nesting and related calculations. It runs
+only when you register it in an AI assistant yourself, started by that assistant on
+the same PC. The helper itself does not connect to the internet and sends nothing to
+anyone, G-Works included.
+</p>
+<p>
+The helper calculates with the input the AI assistant passes in (part shapes and
+dimensions, quantities, sheet size, options, material price, part names ...) and
+returns the result to that assistant on the same PC. When the assistant gives a
+drawing path, it <strong>reads that DXF / SVG drawing or project file (.cwn)</strong>
+(only these files, named by a full path on the PC, and never changes them). It reads
+the App's settings only to match the display language, and never changes them. Only
+when you ask through the AI assistant, it writes a new project file (.cwn) and the
+layout DXF, placement CSV and yield report into <code>Documents\Cutwise Nest</code>
+(existing files are never overwritten). The results returned to the AI assistant
+therefore include the shapes, names and placement of parts read from your drawings.
+<strong>The AI assistant may send your conversation and the results it receives to its
+provider's servers (Anthropic for Claude), where they are handled under that provider's
+terms.</strong> G-Works receives none of it. What to give an AI assistant is your (your
+company's) decision.
 </p>
 
 <h3>4. Network and online services</h3>
